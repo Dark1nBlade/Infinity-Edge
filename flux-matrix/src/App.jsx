@@ -3,7 +3,7 @@ import FluxMatrix from './components/FluxMatrix';
 import EndpointMatrix from './components/EndpointMatrix';
 import DependencyMatrix from './components/DependencyMatrix';
 import { demoData } from './data/demoData';
-import { parseOpenAPI, parseExcel } from './utils/importers';
+import { parseOpenAPI, parseExcel, parseCSV } from './utils/importers';
 import {
   Activity, Layout, Layers, Search, Settings, FileJson, Download, Info, ChevronRight, ChevronLeft, Upload
 } from 'lucide-react';
@@ -107,9 +107,12 @@ function App() {
               </label>
               <label className="w-full flex items-center gap-3 p-2 bg-slate-800 hover:bg-slate-700 rounded-md text-sm text-slate-300 cursor-pointer">
                 <Upload size={18} /> Import CSV/Excel
-                <input type="file" accept=".csv" className="hidden" onChange={async (e) => {
+                <input type="file" accept=".csv,.xlsx,.xls" className="hidden" onChange={async (e) => {
                   const file = e.target.files[0];
-                  if (file) { const result = await parseExcel(file); if (result) setElements([...result.nodes, ...result.edges]); }
+                  if (file) {
+                    const result = file.name.endsWith('.csv') ? await parseCSV(file) : await parseExcel(file);
+                    if (result) setElements([...result.nodes, ...result.edges]);
+                  }
                 }} />
               </label>
             </div>

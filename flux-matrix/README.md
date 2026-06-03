@@ -27,7 +27,7 @@ Flux Matrix is a dynamic, interactive web application designed to visualize comp
 - **Frontend**: React 19, Vite 6, Tailwind CSS 4.
 - **Visualization**: Cytoscape.js with `cytoscape-canvas` and `cytoscape-svg` extensions.
 - **Icons**: Lucide React.
-- **Data Parsing**: `js-yaml` (OpenAPI) and `papaparse` (CSV).
+- **Data Parsing**: `js-yaml` (OpenAPI), `papaparse` (CSV), and `xlsx` (Excel).
 
 ## 🏁 Getting Started
 
