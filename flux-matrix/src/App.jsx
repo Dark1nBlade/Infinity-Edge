@@ -14,10 +14,10 @@ function App() {
   const [selectedItem, setSelectedItem] = useState(null);
   const [showSidebar, setShowSidebar] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const [viewMode, setViewMode] = useState('canvas'); // 'canvas', 'matrix', 'dependency'
+  const [viewMode, setViewMode] = useState('canvas');
   const [cy, setCy] = useState(null);
-  const [versionIndex, setVersionIndex] = useState(2); // 0, 1, 2 (v1.0, v1.1, v1.2)
-  const [environment, setEnvironment] = useState('Staging'); // 'Development', 'Staging', 'Production'
+  const [versionIndex, setVersionIndex] = useState(2);
+  const [environment, setEnvironment] = useState('Staging');
   const [selectedDomains, setSelectedDomains] = useState([]);
 
   const domains = Array.from(new Set(elements.filter(el => el.data.domain).map(el => el.data.domain)));
@@ -29,7 +29,6 @@ function App() {
   ];
 
   const filteredElements = elements.filter(el => {
-    // Filter by domain
     if (selectedDomains.length > 0) {
       if (el.data.domain && !selectedDomains.includes(el.data.domain)) return false;
       if (el.data.source) {
@@ -40,14 +39,6 @@ function App() {
       }
     }
 
-    // Mock environment filtering
-    if (environment === 'Production') {
-      if (el.data.domain === 'Internal' || el.data.domain === 'Infrastructure') {
-        // Just an example, maybe hide infrastructure in prod view for simplicity
-      }
-    }
-
-    // Mock version filtering: hide some nodes/edges in older versions
     if (versionIndex === 0) {
       if (el.data.id === 'notification-service' || el.data.target === 'notification-service' || el.data.source === 'notification-service') return false;
       if (el.data.id === 'message-queue' || el.data.target === 'message-queue' || el.data.source === 'message-queue') return false;
