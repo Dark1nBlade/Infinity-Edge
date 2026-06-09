@@ -11,7 +11,7 @@ if (typeof cytoscape.prototype.svg !== 'function') {
   svg(cytoscape);
 }
 
-const FluxMatrix = ({ elements, layout, onNodeSelect, onEdgeSelect, setCy }) => {
+const FluxMatrix = ({ elements, layout, onNodeSelect, onEdgeSelect, setCy, viewMode = 'architecture' }) => {
   const ref = useRef(null);
   const cyRef = useRef(null);
   const animIdRef = useRef(null);
@@ -34,12 +34,32 @@ const FluxMatrix = ({ elements, layout, onNodeSelect, onEdgeSelect, setCy }) => 
     window.cy = cy;
     if (setCy) setCy(cy);
 
-    cy.on('tap', 'node', (evt) => onNodeSelect(evt.target.data()));
-    cy.on('tap', 'edge', (evt) => onEdgeSelect(evt.target.data()));
+    cy.on('tap', 'node', (evt) => {
+      const node = evt.target;
+      onNodeSelect(node.data());
+
+      // Highlight neighbors
+      cy.elements().removeClass('highlighted faded');
+      const neighborhood = node.closedNeighborhood();
+      cy.elements().difference(neighborhood).addClass('faded');
+      neighborhood.addClass('highlighted');
+    });
+
+    cy.on('tap', 'edge', (evt) => {
+      const edge = evt.target;
+      onEdgeSelect(edge.data());
+
+      cy.elements().removeClass('highlighted faded');
+      const neighborhood = edge.connectedNodes().union(edge);
+      cy.elements().difference(neighborhood).addClass('faded');
+      neighborhood.addClass('highlighted');
+    });
+
     cy.on('tap', (evt) => {
       if (evt.target === cy) {
         onNodeSelect(null);
         onEdgeSelect(null);
+        cy.elements().removeClass('highlighted faded');
       }
     });
 
@@ -52,7 +72,7 @@ const FluxMatrix = ({ elements, layout, onNodeSelect, onEdgeSelect, setCy }) => 
       const animate = (time) => {
         if (!ctx) return;
         if (time - lastTime > 400) {
-          cy.edges().forEach(edge => {
+          cy.edges(':visible').forEach(edge => {
             if (Math.random() > 0.8) {
               try {
                 const sourceEndpoint = edge.sourcePoint();
@@ -112,6 +132,7 @@ const FluxMatrix = ({ elements, layout, onNodeSelect, onEdgeSelect, setCy }) => 
   useEffect(() => {
     if (cyRef.current) {
       cyRef.current.json({ elements });
+      cyRef.current.layout(layout).run();
     }
   }, [elements]);
 

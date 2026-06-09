@@ -50,6 +50,26 @@ export const graphStyles = [
     }
   },
   {
+    selector: 'node[status="Active"]',
+    style: { 'border-color': '#22c55e' }
+  },
+  {
+    selector: 'node[status="Deprecated"]',
+    style: { 'border-color': '#eab308' }
+  },
+  {
+    selector: 'node[status="Failed"], node[status="Error"]',
+    style: { 'border-color': '#ef4444' }
+  },
+  {
+    selector: 'node:selected',
+    style: {
+      'border-width': 4,
+      'border-color': '#3b82f6',
+      'background-color': '#1e3a8a'
+    }
+  },
+  {
     selector: 'edge',
     style: {
       'width': 2,
@@ -61,8 +81,21 @@ export const graphStyles = [
       'font-size': '10px',
       'color': '#94a3b8',
       'text-rotation': 'autorotate',
-      'text-margin-y': -10
+      'text-margin-y': -10,
+      'opacity': 0.8
     }
+  },
+  {
+    selector: 'edge[protocol="REST"]',
+    style: { 'line-style': 'solid' }
+  },
+  {
+    selector: 'edge[protocol="gRPC"]',
+    style: { 'line-style': 'dashed' }
+  },
+  {
+    selector: 'edge[protocol="Kafka"], edge[protocol="MQ"]',
+    style: { 'line-style': 'dotted' }
   },
   {
     selector: 'edge[method="GET"]',
@@ -81,7 +114,32 @@ export const graphStyles = [
     style: { 'line-style': 'dashed', 'line-color': '#a855f7', 'target-arrow-color': '#a855f7' }
   },
   {
-    selector: 'edge[method="SUB"]',
-    style: { 'line-style': 'dashed', 'line-color': '#f59e0b', 'target-arrow-color': '#f59e0b' }
+    selector: 'edge.highlighted',
+    style: {
+      'width': 4,
+      'line-color': '#3b82f6',
+      'target-arrow-color': '#3b82f6',
+      'opacity': 1,
+      'z-index': 999
+    }
+  },
+  {
+    selector: 'node.highlighted',
+    style: {
+      'border-color': '#3b82f6',
+      'border-width': 4
+    }
+  },
+  {
+    selector: 'edge.faded',
+    style: {
+      'opacity': 0.1
+    }
+  },
+  {
+    selector: 'node.faded',
+    style: {
+      'opacity': 0.3
+    }
   }
 ];

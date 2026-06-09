@@ -1,4 +1,13 @@
 node_modules/
 test-results/
+dist/
+*.log
 *.png
 .last-run.json
+playwright.config.js
+tests/
+create_excel.js
+final_verification.png
+vite.log
+test_output.log
+final_test_output.log
